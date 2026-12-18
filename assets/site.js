@@ -111,7 +111,7 @@ if(dm){
     s+='<text x="'+(x0+170)+'" y="'+(c[2]+c[3]/2+4)+'" style="font-size:12px;fill:#2a3246;font-family:Inter,sans-serif">'+c[0][0]+'</text>';
     if(i<cols.length-1){var yy=c[2]+c[3];s+='<path d="M'+(x0+75)+','+yy+' v10" stroke="#586074" marker-end="url(#ar)"/>'}});
   s+='<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#586074"/></marker></defs>';
-  s+='<text x="20" y="'+(H-8)+'" style="font-size:11px">'+order.length+' listed in build-order.txt, plus the final F8Final module (CI run record: 89). Families by module-name prefix.</text></svg>';
+  s+='</svg>';
   dm.innerHTML=s;var fn=$("#depCounts");if(fn)fn.textContent=order.length;
 }
 })();
