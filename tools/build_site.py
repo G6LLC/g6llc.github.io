@@ -66,7 +66,7 @@ home_hero='''<section class="hero"><div class="wrap"><div>
 <svg id="heroVis" class="vis" role="img" aria-label="Original figure: the directed residue graph on the integers modulo 81, edges x to x/2 and x to (3x+1)/2"></svg></div></section>'''
 home=home_hero+sec('''
 <div class="kick">Results first</div><h2>One machine-checked result, with every layer of evidence labelled</h2>
-<p>Euler's 1747 conjecture has a published classical proof (a preprint). G6 built a Lean 4 formalization of it, a chain of 89 modules, and the Lean kernel accepted it in continuous integration. We say exactly what that does and does not establish, and we show the receipts.</p>
+<p>Euler's 1747 conjecture has a published classical proof (a preprint by Howe, Huffman, Kohlmeyer and Kruer). G6 developed a machine-checked proof of it in Lean 4, a chain of 89 modules led by Pablo Grossi, and the Lean kernel accepted it in continuous integration. We say exactly what that does and does not establish, and we show the receipts.</p>
 <div class="stats">
 <div class="stat"><b><span data-fact="euler_modules">89</span></b><span>modules in the Euler 1747 Lean chain, kernel-accepted in CI run 10</span></div>
 <div class="stat"><b><span data-fact="lean_theorems_clean">59</span> / <span data-fact="lean_theorems_clean">59</span></b><span>theorem declarations axiom-clean in the latest research-track CI (6 modules, Lean 4.32.0)</span></div>
@@ -95,7 +95,7 @@ page("index.html","G6 LLC | Mathematical Intelligence Infrastructure","G6 develo
 # ---------------------------------------------------------------- EULER
 RUN="https://github.com/TOTOGT/DM3-lab/actions/runs/47867017691"
 SRC="https://hexagonmath.org/pdf/2611.00370v1"
-eh=hero("Flagship exhibit","Euler 1747: a conjecture, a proof, and a machine-checked chain","Every number of the form 4k + 2 is the sum of two numbers whose prime factors are all of the form 4k + 1. Euler asked this in 1747. We formalized a recent proof in Lean and recorded every layer of what that does and does not show.",'<a class="btn p" href="#demo">Try the numbers</a><a class="btn g" href="#status">Evidence by layer</a><a class="btn g" href="#credit">Credit and scope</a>',crumb="Euler 1747")
+eh=hero("Flagship exhibit","Euler 1747: a conjecture, a proof, and a machine-checked chain","Every number of the form 4k + 2 is the sum of two numbers whose prime factors are all of the form 4k + 1. Euler asked this in 1747. We developed a machine-checked proof of Euler's 1747 conjecture in Lean 4 and recorded every layer of what that does and does not show.",'<a class="btn p" href="#demo">Try the numbers</a><a class="btn g" href="#status">Evidence by layer</a><a class="btn g" href="#credit">Credit and scope</a>',crumb="Euler 1747")
 euler=eh+sec('''
 <div class="kick">The question</div><h2>Euler's conjecture in plain language</h2>
 <div class="two"><div>
@@ -127,15 +127,15 @@ euler=eh+sec('''
 <tr><td>External mathematical review</td><td>{chip(OPEN,"OUTSTANDING")}</td><td>The published proof is, by our own records, an unrefereed, AI-assisted preprint. No independent specialist review has taken place.</td></tr></tbody></table>
 <div class="note red"><b>What this does not say.</b> It does not say Euler's conjecture is settled to the standard of a refereed theorem. It says a specific Lean chain was accepted by the Lean kernel in CI, with the controls above, and that three further layers are not yet done.</div></div></section>
 <section class="s" id="credit"><div class="wrap"><div class="kick">Credit and scope</div><h2>Whose work is whose</h2>
-<div class="grid"><div class="card"><h3>The mathematical proof</h3><p>Due to Howe, Huffman, Kohlmeyer and Kruer, in the preprint <a href="{SRC}">"Euler's 1747 conjecture"</a> (identifier 2611.00370v1 at Hexagon). G6 did not prove the theorem.</p></div>
-<div class="card"><h3>G6's contribution</h3><p>The Lean 4 formalization and its dependency structure, the certification harness (gates, controls, receipts) and the evidence ledger.</p></div>
+<div class="grid"><div class="card"><h3>Original mathematical proof</h3><p>Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer established Euler's 1747 conjecture in their 2026 preprint <a href="{SRC}">"Euler's 1747 conjecture"</a> (identifier 2611.00370v1 at Hexagon). G6 gives them full credit for the original result.</p></div>
+<div class="card"><h3>F8: the machine-checked proof</h3><p>Pablo Grossi, research lead, developed F8 through G6 LLC and dm&sup3;-lab: an AI-assisted proof in Lean 4 spanning 89 modules and culminating in <code>F8Final.euler_1747_unconditional</code>. It includes the intermediate theorems, the dependency integration and the machine-checkable certificates, together with the certification harness (gates, controls, receipts) and the evidence ledger. G6 claims authorship of its own F8 development. How far its mathematical constructions differ from the preprint's has not yet been established; a documented comparison is in preparation.</p></div>
 <div class="card"><h3>Not G6's</h3><p>Lean, Mathlib and the pinned external Ramanujan&ndash;Petersson and Stacks developments, which belong to their authors.</p></div></div>
 <h3 style="margin-top:36px">Independent replay: separate from everything above</h3>
 <p>Replay means a party other than G6 rebuilds the pinned toolchain, compiles the 89 modules from source and compares receipts. We keep a package for this (pins, manifest, verify script). A third-party replay has been reported; its frozen report and correspondence to the current source revision remain to be established, and independent mathematical review remains outstanding. Commissioning a documented reconstruction and review is milestone one of the <a href="invest.html">investment programme</a>.</p>
 <div class="btns"><a class="btn d" href="{RUN}">Compiler evidence (CI run 10)</a><a class="btn d" href="{SRC}">Source theorem</a><a class="btn d" href="verification.html">How our evidence works</a></div></div></section>'''
-page("euler-1747.html","Euler 1747 | G6 LLC","Euler's 1747 conjecture: a Lean 4 formalization of a recent proof, with an interactive demonstration and every layer of evidence labelled.",euler)
+page("euler-1747.html","Euler 1747 | G6 LLC","Euler's 1747 conjecture: a machine-checked proof in Lean 4, with an interactive demonstration and every layer of evidence labelled.",euler)
 # ---------------------------------------------------------------- RESEARCH HUB
-progs=[("euler-1747.html","Euler 1747","Flagship. Lean 4 formalization of a recent proof of a 1747 conjecture.","Kernel-accepted in CI; independent review outstanding"),
+progs=[("euler-1747.html","Euler 1747","Flagship. A machine-checked Lean 4 proof of a 1747 conjecture.","Kernel-accepted in CI; independent review outstanding"),
 ("phat-lean-slu.html","PHAT LƎ∀N SLU","Translating a research corpus into structured, auditable claim records.","In production; 152 records"),
 ("ai-discovery.html","Mathematical discovery with AI","The working method and the failure modes it has caught.","Method documented"),
 ("collatz-nodal.html","Collatz and nodal geometry","A finite obstruction on residue graphs, formalized; no convergence claim.","Lean receipt for the obstruction; open research"),
