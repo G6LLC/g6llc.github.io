@@ -1,11 +1,11 @@
 {
- "generated_utc": "2026-12-18T17:49:11.305154+00:00",
- "register_commit": "47879d5",
+ "generated_utc": "2026-12-18T17:50:03.077107+00:00",
+ "register_commit": "8d27a25",
  "facts": {
   "slu_records": 152,
   "slu_files": 18,
   "kernel_records": 59,
-  "manifest_entries": 742,
+  "manifest_entries": 743,
   "manifest_failures": 0,
   "lean_theorems_clean": 59,
   "lean_statement_only": 11,

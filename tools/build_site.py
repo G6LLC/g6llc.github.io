@@ -65,7 +65,7 @@ home=home_hero+sec('''
 <div class="stat"><b><span data-fact="euler_modules">89</span></b><span>modules in the Euler 1747 Lean chain, kernel-accepted in CI run 10</span></div>
 <div class="stat"><b><span data-fact="lean_theorems_clean">59</span> / <span data-fact="lean_theorems_clean">59</span></b><span>theorem declarations axiom-clean in the latest research-track CI (6 modules, Lean 4.32.0)</span></div>
 <div class="stat"><b><span data-fact="slu_records">152</span></b><span>structured claim records, each with five separate status fields</span></div>
-<div class="stat"><b><span data-fact="manifest_failures">0</span></b><span>failures in the last integrity check of <span data-fact="manifest_entries">742</span> hash-registered files</span></div></div>
+<div class="stat"><b><span data-fact="manifest_failures">0</span></b><span>failures in the last integrity check of <span data-fact="manifest_entries">743</span> hash-registered files</span></div></div>
 <div class="note">Independent source-level replay, external audit of the external Ramanujan&ndash;Petersson Lean development, and external mathematical review of Euler 1747 are <b>outstanding</b>. The first milestone of our investment programme is to commission them.</div>
 <div class="btns" style="margin-top:20px"><a class="btn d" href="euler-1747.html">Open the Euler 1747 exhibit</a></div>''')+sec('''
 <div class="kick">What we do</div><h2>Derive. Preserve. Verify.</h2>
@@ -225,7 +225,7 @@ ver=hero("Technology and evidence","Verification infrastructure","How G6 preserv
 <tr><td>Research-track Lean modules</td><td>6 modules compiled; <span data-fact="lean_theorems_clean">59</span> theorem declarations, all depending only on propext, Classical.choice, Quot.sound</td><td>{chip(OK,"CHECKED")}</td><td>Lean 4.32.0 CI run, 5m43s; artifact digest e84fbc09&hellip;</td></tr>
 <tr><td>Statement-only definitions</td><td><span data-fact="lean_statement_only">11</span>, counted separately and not claimed as proved</td><td>{chip(INFO,"CLASSIFIED")}</td><td>Same run</td></tr>
 <tr><td>Source violations</td><td>0 (no sorry, admit, axiom, unsafe, native_decide)</td><td>{chip(OK,"CHECKED")}</td><td>Same run</td></tr>
-<tr><td>Hash-registered files</td><td><span data-fact="manifest_entries">742</span>, <span data-fact="manifest_failures">0</span> failures at last check</td><td>{chip(OK,"CHECKED")}</td><td>Integrity workflow</td></tr>
+<tr><td>Hash-registered files</td><td><span data-fact="manifest_entries">743</span>, <span data-fact="manifest_failures">0</span> failures at last check</td><td>{chip(OK,"CHECKED")}</td><td>Integrity workflow</td></tr>
 <tr><td>Structured claim records</td><td><span data-fact="slu_records">152</span>, schema errors 0, unresolved dependencies 0</td><td>{chip(OK,"CHECKED")}</td><td>Record checker</td></tr>
 <tr><td>Correspondence of each theorem statement to its name</td><td>Not yet reviewed for the 59</td><td>{chip(OPEN,"OUTSTANDING")}</td><td>Manual review queue</td></tr>
 <tr><td>Independent replay and external mathematical review</td><td>None yet</td><td>{chip(OPEN,"OUTSTANDING")}</td><td>Milestone 1</td></tr></tbody></table>
