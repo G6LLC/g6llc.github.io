@@ -26,8 +26,25 @@ FOOT='''<footer><div class="wrap"><div class="cols">
 <p>&copy; 2026 G6 LLC.</p></div></footer>
 <script src="assets/site.js"></script></body></html>
 '''
+REVDATE="2026-12-18"
+REVSRC={"euler-1747.html":"Euler certification record: CI run 47867017691, commit 46c6cae (Lean v4.35.0); replay package of 2026-12-08.",
+"verification.html":"Preservation register commit 47879d5; research-track CI run 50346003132, commit 19d9232 (Lean v4.32.0).",
+"phat-lean-slu.html":"Preservation register commit 47879d5; CI run 50346003132.",
+"collatz-nodal.html":"Preservation register commit 47879d5; CI run 50346003132; heat certificates from a separate review not yet integrated.",
+"heat-observation.html":"Preservation register commit 47879d5; certificate packages from a separate review not yet integrated.",
+"ai-discovery.html":"Preservation register commit 47879d5.",
+"ai4-me.html":"Public purpose statement only.","cadastro.html":"Public statement of scope only.",
+"research.html":"Aggregates of the pages linked below.","index.html":"Aggregates of the pages linked from here.","invest.html":"Proposal text; no financial data."}
+def siterev():
+    try:
+        import subprocess;return subprocess.check_output(["git","-C",ROOT,"rev-parse","--short","HEAD"],text=True).strip()
+    except Exception: return "unversioned"
+def revblock(fn):
+    if fn not in REVSRC: return ""
+    return '<section class="s" style="padding:28px 0"><div class="wrap"><p class="mono" style="font-size:12px;color:#586074;max-width:none">Evidence revision <b data-rev="date">%s</b> &middot; site source revision <span data-rev="site">%s</span> &middot; basis: %s Counts on this page are checked against the registers by tools/check_freshness.py.</p></div></section>'%(REVDATE,siterev(),REVSRC[fn])
 def page(fn,title,desc,body):
-    open(os.path.join(ROOT,fn),"w",encoding="utf-8").write(head(title,desc,fn)+body+FOOT)
+    open(os.path.join(ROOT,fn),"w",encoding="utf-8").write(head(title,desc,fn)+body+revblock(fn)+FOOT)
+
 def hero(eyebrow,h1,lede,btns="",small=True,crumb=None):
     c='<div class="crumbs"><a href="index.html">G6</a> / '+crumb+'</div>' if crumb else ''
     return f'<section class="hero{" sm" if small else ""}"><div class="wrap"><div>{c}<div class="eyebrow">{eyebrow}</div><h1>{h1}</h1><p class="lede">{lede}</p><div class="btns">{btns}</div></div></div></section>'
@@ -45,10 +62,10 @@ home=home_hero+sec('''
 <div class="kick">Results first</div><h2>One machine-checked result, with every layer of evidence labelled</h2>
 <p>Euler's 1747 conjecture has a published classical proof (a preprint). G6 built a Lean 4 formalization of it, a chain of 89 modules, and the Lean kernel accepted it in continuous integration. We say exactly what that does and does not establish, and we show the receipts.</p>
 <div class="stats">
-<div class="stat"><b>89</b><span>modules in the Euler 1747 Lean chain, kernel-accepted in CI run 10</span></div>
-<div class="stat"><b>59 / 59</b><span>theorem declarations axiom-clean in the latest research-track CI (6 modules, Lean 4.32.0)</span></div>
-<div class="stat"><b>152</b><span>structured claim records, each with five separate status fields</span></div>
-<div class="stat"><b>0</b><span>failures in the last integrity check of 742 hash-registered files</span></div></div>
+<div class="stat"><b><span data-fact="euler_modules">89</span></b><span>modules in the Euler 1747 Lean chain, kernel-accepted in CI run 10</span></div>
+<div class="stat"><b><span data-fact="lean_theorems_clean">59</span> / <span data-fact="lean_theorems_clean">59</span></b><span>theorem declarations axiom-clean in the latest research-track CI (6 modules, Lean 4.32.0)</span></div>
+<div class="stat"><b><span data-fact="slu_records">152</span></b><span>structured claim records, each with five separate status fields</span></div>
+<div class="stat"><b><span data-fact="manifest_failures">0</span></b><span>failures in the last integrity check of <span data-fact="manifest_entries">742</span> hash-registered files</span></div></div>
 <div class="note">Independent source-level replay, external audit of the external Ramanujan&ndash;Petersson Lean development, and external mathematical review of Euler 1747 are <b>outstanding</b>. The first milestone of our investment programme is to commission them.</div>
 <div class="btns" style="margin-top:20px"><a class="btn d" href="euler-1747.html">Open the Euler 1747 exhibit</a></div>''')+sec('''
 <div class="kick">What we do</div><h2>Derive. Preserve. Verify.</h2>
@@ -63,8 +80,8 @@ home=home_hero+sec('''
 <a class="card" href="ai-discovery.html"><h3>Mathematical discovery with AI</h3><p>The method, and the errors it has actually caught.</p><span class="more">Open &rarr;</span></a>
 <a class="card" href="collatz-nodal.html"><h3>Collatz and nodal geometry</h3><p>A finite obstruction theorem, formalized, with an interactive residue graph.</p><span class="more">Open &rarr;</span></a>
 <a class="card" href="heat-observation.html"><h3>Heat, observation and information loss</h3><p>How a diffusing field forgets, and what stays observable.</p><span class="more">Open &rarr;</span></a>
-<a class="card" href="ai4-me.html"><h3>AI4 + ME</h3><p>Review engine programme.</p><span class="more">Open &rarr;</span></a>
-<a class="card" href="cadastro.html"><h3>CADASTRO / CADASTRONAUT</h3><p>Records and knowledge-infrastructure programme.</p><span class="more">Open &rarr;</span></a></div>''')+sec('''
+<a class="card" href="ai4-me.html"><h3>AI4 + ME</h3><p>General-purpose intelligence platform and its personal edition.</p><span class="more">Open &rarr;</span></a>
+<a class="card" href="cadastro.html"><h3>CADASTRO / CADASTRONAUT</h3><p>Separate venture, outside the investment perimeter. Context only.</p><span class="more">Open &rarr;</span></a></div>''')+sec('''
 <div class="kick">Investment programme</div><h2>A $500,000 initial capitalization, tied to two measurable milestones</h2>
 <p>First, commission independent external reconstruction and mathematical review of Euler 1747. Second, show that the same infrastructure delivers a second substantial mathematical formalization. We state no revenue, customers or valuation, because there are none to report.</p>
 <div class="btns"><a class="btn p" href="invest.html">Read the proposition</a><a class="btn g" style="color:#fff;border-color:rgba(255,255,255,.3)" href="invest.html#contact">Contact for strategic investors</a></div>''',"dark")
@@ -99,7 +116,7 @@ euler=eh+sec('''
 <tr><td>Receipt integrity</td><td>{chip(OK,"CHECKED")}</td><td>Four archived receipt zips; each SHA-256 equals the digest GitHub reports; zip tests pass. Manifest and a verify script are kept with the package.</td></tr>
 <tr><td>Statement fidelity</td><td>{chip(OK,"READ + CHECKED")}</td><td>Final theorem read against the published theorem; kernel assertions that our <span class="mono">EulerGood</span> equals the intended set passed in CI.</td></tr>
 <tr><td>Adversarial controls</td><td>{chip(OK,"CHECKED")}</td><td>Wrong residue class and an extra hypothesis are rejected by type mismatch; an unauthorized axiom is rejected by the gate, which also fails on six deliberately doctored outputs.</td></tr>
-<tr><td>Independent source-level replay</td><td>{chip(OPEN,"OUTSTANDING")}</td><td>The Lean source has been compiled by our own CI only. A third party has not re-executed it.</td></tr>
+<tr><td>Independent source-level replay</td><td>{chip(OPEN,"OUTSTANDING")}</td><td>The Lean source has been compiled by our own CI only. A reported third-party replay is <b>not counted</b> here: no frozen replay report is archived in our records, so it cannot be cited until it is.</td></tr>
 <tr><td>External dependency audit</td><td>{chip(OPEN,"OUTSTANDING")}</td><td>The Ramanujan&ndash;Petersson and Stacks Lean libraries pinned in the build have not been audited by G6.</td></tr>
 <tr><td>External mathematical review</td><td>{chip(OPEN,"OUTSTANDING")}</td><td>The published proof is, by our own records, an unrefereed, AI-assisted preprint. No independent specialist review has taken place.</td></tr></tbody></table>
 <div class="note red"><b>What this does not say.</b> It does not say Euler's conjecture is settled to the standard of a refereed theorem. It says a specific Lean chain was accepted by the Lean kernel in CI, with the controls above, and that three further layers are not yet done.</div></div></section>
@@ -117,8 +134,8 @@ progs=[("euler-1747.html","Euler 1747","Flagship. Lean 4 formalization of a rece
 ("ai-discovery.html","Mathematical discovery with AI","The working method and the failure modes it has caught.","Method documented"),
 ("collatz-nodal.html","Collatz and nodal geometry","A finite obstruction on residue graphs, formalized; no convergence claim.","Lean receipt for the obstruction; open research"),
 ("heat-observation.html","Heat, observation and information loss","How diffusing fields forget, and when sign structure stabilizes.","Numerical study; exact certificates pending review"),
-("ai4-me.html","AI4 + ME","Review engine programme.","Public description pending"),
-("cadastro.html","CADASTRO / CADASTRONAUT","Records and knowledge-infrastructure programme.","Public description pending")]
+("ai4-me.html","AI4 + ME","General-purpose intelligence platform and its personal edition.","Public purpose statement only"),
+("cadastro.html","CADASTRO / CADASTRONAUT","Separate venture, outside the investment perimeter. Context only.","Not part of the proposition")]
 cards="".join(f'<a class="card" href="{h}"><h3>{t}</h3><p>{d}</p><p class="mono" style="font-size:12px;color:#586074;margin-top:6px">{s}</p><span class="more">Open &rarr;</span></a>' for h,t,d,s in progs)
 page("research.html","Research portfolio | G6 LLC","G6 research programmes: Euler 1747, PHAT, AI-assisted mathematical discovery, nodal geometry, heat and information loss, AI4+ME and CADASTRO.",
  hero("Research","One method, seven programmes","Each programme produces something reusable: a verified result, a record format, a procedure or a tool. They share one rule: compiling is not the same as proving what the name promises.",crumb="Research")+sec(f'<div class="grid">{cards}</div><div class="note">Only publicly available evidence appears on these pages. Unpublished work is not described.</div>'))
@@ -132,9 +149,9 @@ phat=hero("Programme","PHAT LƎ∀N SLU","A translation layer that turns a resea
 <tr><td>assumption_integrity</td><td>Does it rest on anything undeclared?</td><td>CLEAN, UNDECLARED_ASSUMPTION</td></tr>
 <tr><td>reconstruction_integrity</td><td>Can the source be rebuilt from what is stored?</td><td>NOT_STORED</td></tr></tbody></table>
 <p style="margin-top:16px">A sixth field, <span class="mono">failure_class</span>, records why a claim failed or could not be completed. Corrections are appended; the original text is never overwritten.</p>
-<div class="note"><b>A concrete guard.</b> The value KERNEL_ACCEPTED_AXIOM_CLEAN can only be written when the record carries a CI receipt (run id, commit, axiom set). Our checker rejects it otherwise. Fifty-nine declarations currently carry such receipts, and every one of them still lists correspondence review and independent review as NOT_DONE.</div>''')+sec('''
+<div class="note"><b>A concrete guard.</b> The value KERNEL_ACCEPTED_AXIOM_CLEAN can only be written when the record carries a CI receipt (run id, commit, axiom set). Our checker rejects it otherwise. <span data-fact="kernel_records">59</span> declarations currently carry such receipts, and every one of them still lists correspondence review and independent review as NOT_DONE.</div>''')+sec('''
 <div class="kick">Measured today</div><h2>Current ledger</h2>
-<div class="stats"><div class="stat"><b>152</b><span>structured records across 18 files</span></div><div class="stat"><b>59</b><span>records with a Lean kernel receipt</span></div><div class="stat"><b>0</b><span>schema errors, 0 unresolved dependencies at last run</span></div><div class="stat"><b>6</b><span>CI-verified Lean modules in this track</span></div></div>
+<div class="stats"><div class="stat"><b><span data-fact="slu_records">152</span></b><span>structured records across <span data-fact="slu_files">18</span> files</span></div><div class="stat"><b><span data-fact="kernel_records">59</span></b><span>records with a Lean kernel receipt</span></div><div class="stat"><b>0</b><span>schema errors, 0 unresolved dependencies at last run</span></div><div class="stat"><b>6</b><span>CI-verified Lean modules in this track</span></div></div>
 <p style="margin-top:20px">Next: translating the wider corpus, formalizing the remaining statement-only definitions, and manually reviewing statement against name for every kernel-accepted theorem.</p>''',"alt")
 page("phat-lean-slu.html","PHAT LƎ∀N SLU | G6 LLC","Structured claim records with five independent status fields: source fidelity, mathematical validity, formal verification, assumption integrity and reconstruction integrity.",phat)
 # ---------------------------------------------------------------- AI DISCOVERY
@@ -183,12 +200,17 @@ ht=hero("Programme","Heat, observation and information loss","Run heat flow on t
 <tr><td>Eight vertices keep changing sign at both word lengths</td><td>'''+chip(OPEN,"UNEXPLAINED")+'''</td><td>Under audit: whether it persists under refinement and whether spectral interference explains it.</td></tr></tbody></table>''',"alt")
 page("heat-observation.html","Heat, observation and information loss | G6 LLC","Heat flow on residue graphs: how a field forgets, when sign structure stabilizes, and which findings are certified.",ht)
 # ---------------------------------------------------------------- AI4+ME, CADASTRO (placeholders; no invented content)
-def stub(fn,title,crumb,what):
-    page(fn,title+" | G6 LLC",what,hero("Programme",title,what,crumb=crumb)+sec('''<div class="note"><b>Public description pending.</b> This page marks the programme's place in the portfolio. Its public text will be added when an approved description exists. Unpublished intellectual property is intentionally not described.</div>
-<h3>How it fits</h3><p>Every programme in the portfolio is expected to leave behind a reusable component: a verified result, a record format, a review procedure or a tool. For this programme, that component is described here once the public text is approved.</p>
-<div class="btns"><a class="btn d" href="research.html">Back to the portfolio</a><a class="btn d" href="verification.html">Verification infrastructure</a></div>'''))
-stub("ai4-me.html","AI4 + ME","AI4 + ME","A review-engine programme within G6's research portfolio.")
-stub("cadastro.html","CADASTRO / CADASTRONAUT","CADASTRO","A records and knowledge-infrastructure programme within G6's research portfolio.")
+def simple(fn,title,crumb,lede,inner):
+    page(fn,title+" | G6 LLC",lede,hero("Programme",title,lede,crumb=crumb)+sec(inner)+sec('<div class="btns"><a class="btn d" href="research.html">Back to the portfolio</a><a class="btn d" href="verification.html">Verification infrastructure</a></div>'))
+simple("ai4-me.html","AI4 + ME","AI4 + ME","AI4 is a general-purpose intelligence platform. AI4 + ME applies it to one person's own personal and professional affairs.","""
+<div class="kick">What it is</div><h2>One conversational core, specialised by industry packs</h2>
+<p>AI4 is designed around a single shared conversational agent core. Domain rules and tools are supplied by separate packs, so the same core can serve an individual (AI4 + ME) and a professional vertical such as immigration (AI4 Immigration). Further verticals are planned and none is claimed as delivered here.</p>
+<div class="note"><b>Scope of this page.</b> It describes the programme at the level of its public purpose only. Architecture, prompts, data handling and any prototype internals are unpublished and are not described. No users, customers or revenue are claimed.</div>
+<h3>Link to G6's verification work</h3><p>The reusable idea shared with the mathematical programmes is review: an answer is accompanied by what was checked and what was not, using the same status vocabulary as the evidence ledger.</p>""")
+simple("cadastro.html","CADASTRO / CADASTRONAUT","CADASTRO","A separate venture that sits outside G6's investment perimeter. It is listed for context only.","""
+<div class="note red"><b>Not part of the investment proposition.</b> CADASTRO is not included in the $500,000 programme, in any milestone or in any licensing direction on this site. Unpublished intellectual property related to it is protected and is not described here.</div>
+<p>Where it intersects with G6's research is the shared interest in how information can be preserved, recovered and verified. That shared interest is a research question, not a product claim.</p>""")
+
 # ---------------------------------------------------------------- VERIFICATION
 ver=hero("Technology and evidence","Verification infrastructure","How G6 preserves mathematical knowledge, traces dependencies, detects errors and produces reproducible evidence. Every number on this page was measured, and its status is stated.",crumb="Technology")+sec('''
 <div class="kick">Capabilities</div><h2>Four things the research forced us to build</h2>
@@ -200,11 +222,11 @@ ver=hero("Technology and evidence","Verification infrastructure","How G6 preserv
 <section class="s alt" id="evidence"><div class="wrap"><div class="kick">Evidence ledger</div><h2>Measurements, with status</h2>
 <table class="ev"><thead><tr><th>Measurement</th><th>Value</th><th>Status</th><th>Source</th></tr></thead><tbody>
 <tr><td>Euler 1747 Lean chain</td><td>89 modules; CI run 10 in 40m27s</td><td>{chip(OK,"CHECKED")}</td><td><a href="{RUN}">CI run</a></td></tr>
-<tr><td>Research-track Lean modules</td><td>6 modules compiled; 59 theorem declarations, all depending only on propext, Classical.choice, Quot.sound</td><td>{chip(OK,"CHECKED")}</td><td>Lean 4.32.0 CI run, 5m43s; artifact digest e84fbc09&hellip;</td></tr>
-<tr><td>Statement-only definitions</td><td>11, counted separately and not claimed as proved</td><td>{chip(INFO,"CLASSIFIED")}</td><td>Same run</td></tr>
+<tr><td>Research-track Lean modules</td><td>6 modules compiled; <span data-fact="lean_theorems_clean">59</span> theorem declarations, all depending only on propext, Classical.choice, Quot.sound</td><td>{chip(OK,"CHECKED")}</td><td>Lean 4.32.0 CI run, 5m43s; artifact digest e84fbc09&hellip;</td></tr>
+<tr><td>Statement-only definitions</td><td><span data-fact="lean_statement_only">11</span>, counted separately and not claimed as proved</td><td>{chip(INFO,"CLASSIFIED")}</td><td>Same run</td></tr>
 <tr><td>Source violations</td><td>0 (no sorry, admit, axiom, unsafe, native_decide)</td><td>{chip(OK,"CHECKED")}</td><td>Same run</td></tr>
-<tr><td>Hash-registered files</td><td>742, 0 failures at last check</td><td>{chip(OK,"CHECKED")}</td><td>Integrity workflow</td></tr>
-<tr><td>Structured claim records</td><td>152, schema errors 0, unresolved dependencies 0</td><td>{chip(OK,"CHECKED")}</td><td>Record checker</td></tr>
+<tr><td>Hash-registered files</td><td><span data-fact="manifest_entries">742</span>, <span data-fact="manifest_failures">0</span> failures at last check</td><td>{chip(OK,"CHECKED")}</td><td>Integrity workflow</td></tr>
+<tr><td>Structured claim records</td><td><span data-fact="slu_records">152</span>, schema errors 0, unresolved dependencies 0</td><td>{chip(OK,"CHECKED")}</td><td>Record checker</td></tr>
 <tr><td>Correspondence of each theorem statement to its name</td><td>Not yet reviewed for the 59</td><td>{chip(OPEN,"OUTSTANDING")}</td><td>Manual review queue</td></tr>
 <tr><td>Independent replay and external mathematical review</td><td>None yet</td><td>{chip(OPEN,"OUTSTANDING")}</td><td>Milestone 1</td></tr></tbody></table>
 <div class="note">Three different statements are kept apart everywhere: the kernel accepted the file; the statement matches what its name says; someone independent has reviewed it. Only the first is a machine fact.</div>

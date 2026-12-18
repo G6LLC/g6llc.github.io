@@ -21,3 +21,13 @@ index, research, euler-1747, phat-lean-slu, ai-discovery, collatz-nodal, heat-ob
 - GPT review of mathematics, evidence and investor positioning.
 - Competitor study of Axiom Math and Galilei Labs: not performed here (needs web reading; no unsupported comparisons are on the site).
 - Original visualizations present: residue graph (hero, exact), dependency-family map (from build-order), diffusion demo (illustrative), decomposition scatter (exact integers). Fonts load from Google Fonts; layouts tested at 1280 and 390 px, no horizontal overflow, no script errors.
+
+## Freshness pass (addendum, same day)
+Done: AI4+ME and CADASTRO pages rewritten from stated memory only (CADASTRO is stated to be outside the G6 funding perimeter, so the page says so and the portfolio cards say so; AI4+ME describes the platform purpose only, no prototype or architecture detail). Evidence revision date and source revision on every research page. tools/refresh_facts.py (reads aggregates from the private register) + tools/check_freshness.py (compares data-fact counts, reports only, never edits or promotes a status; negative control run: a faked register count produced 3 discrepancies). tools/check_links.py: 0 internal link or anchor problems across 12 pages; external links listed for networked checking (not fetched here). All 12 pages rendered at 1280 px and 390 px: no horizontal overflow, no script errors; evidence tables now stack on narrow screens.
+
+Open and NOT promoted:
+- Reported independent replay of 89 modules and audit of 3,131 constants (relayed via GPT): I could not find a frozen report in the records I can read. The 2026-12-08 reciprocal package START-HERE says no replay existed then; the 2026-12-12 Dan material concerns PR #42 (a parser patch), not a replay. The site keeps replay OUTSTANDING and states that a reported replay is not counted until a frozen report is archived. Please supply the report and its source revision.
+- Original CI #5 artifact: it exists only as a ChatGPT library file I cannot open. Recorded as a pointer in the private register (see CI-RECEIPT addendum); place the zip beside it and hash it to close.
+- Nodal/heat certificate packages: still unread; pages say so.
+- Euler 1747 status in the site text rests on run 10 (Lean v4.35.0) records; I did not re-read the live run page.
+- Competitor study (Axiom Math, Galilei Labs) still not done.
