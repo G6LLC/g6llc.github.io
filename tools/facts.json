@@ -1,24 +1,20 @@
 {
- "generated_utc": "2026-12-18T17:50:03.077107+00:00",
+ "generated_utc": "2026-12-18T18:31:02.355843+00:00",
  "register_commit": "8d27a25",
  "facts": {
   "slu_records": 152,
   "slu_files": 18,
   "kernel_records": 59,
   "manifest_entries": 743,
-  "manifest_failures": 0,
   "lean_theorems_clean": 59,
   "lean_statement_only": 11,
+  "ci_run": "50346003132",
+  "ci_commit": "19d9232",
+  "manifest_failures": 0,
   "euler_modules": 89
  },
- "sources": {
-  "slu_records": "slu-records*.jsonl line count",
-  "slu_files": "slu-records*.jsonl file count",
-  "kernel_records": "records with KERNEL_ACCEPTED_AXIOM_CLEAN",
-  "manifest_entries": "MANIFEST.sha256 lines",
-  "manifest_failures": "DECLARED: last tools/check_manifest.sh result; re-run it, this script does not",
-  "lean_theorems_clean": "CI-RECEIPT capture, gate line",
-  "lean_statement_only": "CI-RECEIPT capture, gate line",
-  "euler_modules": "DECLARED: CI run 47867017691 chain record (not recomputed)"
- }
+ "declared": [
+  "manifest_failures",
+  "euler_modules"
+ ]
 }
