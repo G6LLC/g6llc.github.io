@@ -46,7 +46,10 @@ def revblock(fn):
     b=REVSRC[fn].replace("{REG}",'<span data-rev="register">%s</span>'%_F["register_commit"]).replace("{CI}",'<span data-rev="ci_run">%s</span>'%_F["facts"]["ci_run"])
     return '<section class="s" style="padding:28px 0"><div class="wrap"><p class="mono" style="font-size:12px;color:#586074;max-width:none">Evidence revision <b data-rev="date">%s</b> &middot; page built on site revision <span data-rev="site">%s</span> &middot; basis: %s Counts on this page were measured at the cited register revision and are checked by tools/check_freshness.py.</p></div></section>'%(REVDATE,siterev(),b)
 def page(fn,title,desc,body):
-    open(os.path.join(ROOT,fn),"w",encoding="utf-8").write(head(title,desc,fn)+body+revblock(fn)+FOOT)
+    foot=FOOT
+    if fn=="index.html":  # preserves the Fo (Wajo) assistant that the previous main homepage carried; remove the script tag to disable
+        foot=foot.replace('<p>&copy; 2026 G6 LLC.</p>','<p>Chat assistant: this page offers an optional AI assistant (Fo, provided by Wajo, wajo.ai). It loads only from wajo.ai; messages you type into it are processed by Wajo. It does not give legal, financial or investment advice and cannot make commitments for G6 LLC. Email g6llc@proton.me for anything binding.</p><p>&copy; 2026 G6 LLC.</p>').replace('<script src="assets/site.js"></script>','<script src="assets/site.js"></script>\n<!-- Fo (Wajo) website assistant. Remove this one tag to disable. -->\n<script defer src="https://wajo.ai/widget/loader.js" data-wajo-widget="704535fd-7780-47ab-9de0-0712de658474"></script>')
+    open(os.path.join(ROOT,fn),"w",encoding="utf-8").write(head(title,desc,fn)+body+revblock(fn)+foot)
 
 def hero(eyebrow,h1,lede,btns="",small=True,crumb=None):
     c='<div class="crumbs"><a href="index.html">G6</a> / '+crumb+'</div>' if crumb else ''
